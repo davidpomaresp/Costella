@@ -1,0 +1,7 @@
+# Only what the web server needs (used by the deployed demo).
+numpy>=2.0
+scipy>=1.13
+soundfile>=0.12
+fastapi>=0.110
+uvicorn>=0.29
+python-multipart>=0.0.9

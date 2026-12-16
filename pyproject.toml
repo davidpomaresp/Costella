@@ -5,5 +5,5 @@ description = "A Shazam-like song recognizer built from scratch (audio fingerpri
 requires-python = ">=3.11"
 
 [tool.pytest.ini_options]
-pythonpath = ["src"]
+pythonpath = ["src", "."]
 testpaths = ["tests"]

@@ -1,0 +1,15 @@
+# Render blueprint for the public demo (free plan).
+# The database (fingerprints only, no audio) is downloaded from the GitHub
+# release "demo-db" during the build, because it is too big for git.
+services:
+  - type: web
+    name: constela
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements-server.txt && python scripts/fetch_demo_db.py
+    startCommand: uvicorn web.app:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: CONSTELA_DB
+        value: data/constela.db

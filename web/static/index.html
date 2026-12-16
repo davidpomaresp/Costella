@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Constela - what song is this?</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Constela</h1>
+      <p class="tagline">Play a song near your microphone and I'll try to name it.</p>
+    </header>
+
+    <button id="record" class="record" aria-label="Start listening">
+      <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+        <circle class="ring-bg" cx="60" cy="60" r="54"></circle>
+        <circle id="progress" class="ring-fg" cx="60" cy="60" r="54"></circle>
+      </svg>
+      <span id="record-label">Listen</span>
+    </button>
+
+    <div class="controls">
+      <label>Record for
+        <select id="seconds">
+          <option value="5">5 s</option>
+          <option value="8" selected>8 s</option>
+          <option value="12">12 s</option>
+        </select>
+      </label>
+      <label class="upload">or upload a file
+        <input id="file" type="file" accept="audio/*">
+      </label>
+    </div>
+
+    <p id="status" class="status" role="status"></p>
+
+    <section id="result" class="result" hidden>
+      <p class="result-kicker" id="result-kicker"></p>
+      <h2 id="result-title"></h2>
+      <p id="result-artist" class="artist"></p>
+      <p id="result-meta" class="meta"></p>
+      <p id="result-license" class="license"></p>
+    </section>
+
+    <footer>
+      <p id="stats"></p>
+      <p>Built from scratch: spectrogram, peak "constellations", hashed peak pairs and SQLite.
+         Only free-licensed music. <a href="https://github.com/davidpomaresp/Costella">Source code</a></p>
+    </footer>
+  </main>
+  <script src="/static/app.js"></script>
+</body>
+</html>

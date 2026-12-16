@@ -34,6 +34,8 @@ def ingest_catalog(conn, catalog=CATALOG, music_dir=MUSIC) -> None:
     print(f"{len(rows)} songs in the catalog")
     for row in rows:
         path = music_dir / row["file_name"]
+        if row.get("split", "db").strip() == "holdout":
+            continue  # kept out on purpose to test "unknown"
         if db.song_exists(conn, row["file_name"]):
             continue
         if not path.exists():

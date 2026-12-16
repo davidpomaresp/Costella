@@ -3,6 +3,7 @@ numpy>=2.0
 scipy>=1.13
 matplotlib>=3.9
 soundfile>=0.12      # decodes WAV/FLAC/OGG/MP3 into numbers (no fingerprinting)
+sounddevice>=0.4    # records from the microphone (scripts/record.py)
 
 # Web server (phase 4)
 fastapi>=0.110

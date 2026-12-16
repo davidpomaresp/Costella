@@ -7,6 +7,7 @@ always receives the same thing: a 1-D float array in [-1.0, 1.0] at a known samp
 
 from __future__ import annotations
 
+import io
 from math import gcd
 from pathlib import Path
 
@@ -48,7 +49,12 @@ def resample(samples: np.ndarray, rate_in: int, rate_out: int) -> np.ndarray:
     return resample_poly(samples, rate_out // g, rate_in // g)
 
 
-def load_audio(path: str | Path, target_rate: int | None = DEFAULT_SAMPLE_RATE) -> tuple[np.ndarray, int]:
+def load_audio_bytes(data: bytes, target_rate: int | None = DEFAULT_SAMPLE_RATE) -> tuple[np.ndarray, int]:
+    """Same as load_audio, but from bytes in memory (e.g. an uploaded file)."""
+    return load_audio(io.BytesIO(data), target_rate)
+
+
+def load_audio(path: str | Path | io.BytesIO, target_rate: int | None = DEFAULT_SAMPLE_RATE) -> tuple[np.ndarray, int]:
     """Load an audio file as mono float samples.
 
     Args:
@@ -58,7 +64,8 @@ def load_audio(path: str | Path, target_rate: int | None = DEFAULT_SAMPLE_RATE) 
     Returns:
         (samples, sample_rate): 1-D float64 array in [-1, 1] and its rate in Hz.
     """
-    data, rate = sf.read(str(path), dtype="float64", always_2d=False)
+    source = path if isinstance(path, io.BytesIO) else str(path)
+    data, rate = sf.read(source, dtype="float64", always_2d=False)
     samples = to_mono(to_float(data))
     if target_rate is not None:
         samples = resample(samples, rate, target_rate)
