@@ -1,11 +1,14 @@
-# Core (phases 1-3)
+# Core
 numpy>=2.0
 scipy>=1.13
 matplotlib>=3.9
+soundfile>=0.12      # decodes WAV/FLAC/OGG/MP3 into numbers (no fingerprinting)
+
+# Web server (phase 4)
+fastapi>=0.110
+uvicorn>=0.29
+python-multipart>=0.0.9   # lets FastAPI receive uploaded files
 
 # Testing
 pytest>=8.0
-
-# Phase 4 (web server) - installed later, not needed yet:
-# fastapi
-# uvicorn
+httpx>=0.27               # used by FastAPI's TestClient

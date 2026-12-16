@@ -24,19 +24,19 @@ A phase is closed only when everything works **and david confirms it**.
 - [ ] david confirms phase 1 is done
 
 ## Phase 2 - Fingerprints and clean-clip recognition
-- [ ] [T] What makes a good fingerprint: robust, discriminative, compact
-- [ ] [D] Peak detection in the spectrogram (local maxima + threshold) - "constellation map"
-- [ ] [C] Plot peaks on top of the spectrogram
-- [ ] [T] Pair hashing: anchor peak + target zone -> (f1, f2, dt)
-- [ ] [D] Build hashes from peak pairs
-- [ ] [T] SQLite basics for this project, schema design, what an index is (B-tree)
-- [ ] [D] Schema + hand-written SQL: `songs`, `fingerprints(hash, song_id, offset)`
-- [ ] [C] Ingest script: catalog -> WAV -> hashes -> DB
-- [ ] [T] Time-offset matching: why a histogram of `db_offset - query_offset` finds the song
-- [ ] [D] Search: look up hashes, group by song and offset delta, pick best score
-- [ ] [D] Benchmark search time **with and without** the index on `hash`
-- [ ] [C] CLI: `recognize.py clip.wav`
-- [ ] Test: random clean clips (5 s, 10 s) of indexed songs are recognized
+- [x] [T] What makes a good fingerprint: robust, discriminative, compact
+- [x] [D] Peak detection in the spectrogram (local maxima + threshold) - "constellation map"
+- [x] [C] Plot peaks on top of the spectrogram
+- [x] [T] Pair hashing: anchor peak + target zone -> (f1, f2, dt)
+- [x] [D] Build hashes from peak pairs
+- [x] [T] SQLite basics for this project, schema design, what an index is (B-tree)
+- [x] [D] Schema + hand-written SQL: `songs`, `fingerprints(hash, song_id, offset)`
+- [x] [C] Ingest script: catalog -> WAV -> hashes -> DB
+- [x] [T] Time-offset matching: why a histogram of `db_offset - query_offset` finds the song
+- [x] [D] Search: look up hashes, group by song and offset delta, pick best score
+- [x] [D] Benchmark search time **with and without** the index on `hash`
+- [x] [C] CLI: `recognize.py clip.wav`
+- [x] Test: clean and noisy clips (synthetic songs) recognized, with position; unknown clips rejected. Real songs: pending
 - [ ] 3 interview questions + corrections, david confirms
 
 ## Phase 3 - Real world: microphone, noise, metrics, "unknown"

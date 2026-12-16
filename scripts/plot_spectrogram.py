@@ -4,8 +4,9 @@ Usage (from the repository root, with the venv active):
     python scripts/plot_spectrogram.py music/001_some_song.wav
     python scripts/plot_spectrogram.py music/001_some_song.wav --seconds 20 --out output/song.png
     python scripts/plot_spectrogram.py --demo
+    python scripts/plot_spectrogram.py music/001_some_song.wav --seconds 10 --peaks
 
-Needs ``compute_spectrogram`` (src/constela/spectrogram.py) to be implemented.
+``--peaks`` draws the constellation map (the peaks used for fingerprints) on top.
 """
 
 from __future__ import annotations
@@ -20,6 +21,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from constela.audio import DEFAULT_SAMPLE_RATE, load_audio  # noqa: E402
+from constela.peaks import find_peaks  # noqa: E402
 from constela.spectrogram import compute_spectrogram  # noqa: E402
 
 
@@ -36,6 +38,7 @@ def main() -> None:
     parser.add_argument("wav", nargs="?", help="path to a .wav file")
     parser.add_argument("--demo", action="store_true", help="use a synthetic signal instead of a file")
     parser.add_argument("--seconds", type=float, default=None, help="only use the first N seconds")
+    parser.add_argument("--peaks", action="store_true", help="overlay the peaks (constellation map)")
     parser.add_argument("--out", type=Path, default=None, help="save the figure here instead of showing it")
     args = parser.parse_args()
 
@@ -56,6 +59,10 @@ def main() -> None:
     fig, ax = plt.subplots(figsize=(12, 5))
     mesh = ax.pcolormesh(times, freqs, db, shading="auto", cmap="magma", vmin=db.max() - 80, vmax=db.max())
     fig.colorbar(mesh, ax=ax, label="Magnitude (dB)")
+    if args.peaks:
+        peaks = find_peaks(mags)
+        ax.scatter(times[peaks[:, 0]], freqs[peaks[:, 1]], s=12, c="cyan", marker="x", label=f"{len(peaks)} peaks")
+        ax.legend(loc="upper right")
     ax.set(xlabel="Time (s)", ylabel="Frequency (Hz)", title=title)
     fig.tight_layout()
 

@@ -1,8 +1,8 @@
 """Loading audio files into NumPy arrays.
 
-This module is boilerplate (not one of the "key parts"): it reads a WAV file
-and normalises it so the rest of the pipeline always receives the same thing:
-a 1-D float array in [-1.0, 1.0] at a known sample rate.
+Reads WAV, FLAC, OGG and MP3 (through the ``soundfile`` library, which only
+decodes audio, nothing else) and normalises it so the rest of the pipeline
+always receives the same thing: a 1-D float array in [-1.0, 1.0] at a known sample rate.
 """
 
 from __future__ import annotations
@@ -11,12 +11,12 @@ from math import gcd
 from pathlib import Path
 
 import numpy as np
-from scipy.io import wavfile
+import soundfile as sf
 from scipy.signal import resample_poly
 
 # Fingerprinting does not need high frequencies (most useful peaks are below
 # ~5 kHz), so we downsample to 11025 Hz: 4x less data than 44.1 kHz.
-DEFAULT_SAMPLE_RATE = 11025
+from constela.config import SAMPLE_RATE as DEFAULT_SAMPLE_RATE
 
 
 def to_float(samples: np.ndarray) -> np.ndarray:
@@ -49,16 +49,16 @@ def resample(samples: np.ndarray, rate_in: int, rate_out: int) -> np.ndarray:
 
 
 def load_audio(path: str | Path, target_rate: int | None = DEFAULT_SAMPLE_RATE) -> tuple[np.ndarray, int]:
-    """Load a WAV file as mono float samples.
+    """Load an audio file as mono float samples.
 
     Args:
-        path: Path to a .wav file.
+        path: Path to a .wav / .flac / .ogg / .mp3 file.
         target_rate: Sample rate to convert to. ``None`` keeps the original.
 
     Returns:
         (samples, sample_rate): 1-D float64 array in [-1, 1] and its rate in Hz.
     """
-    rate, data = wavfile.read(str(path))
+    data, rate = sf.read(str(path), dtype="float64", always_2d=False)
     samples = to_mono(to_float(data))
     if target_rate is not None:
         samples = resample(samples, rate, target_rate)
