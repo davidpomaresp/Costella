@@ -40,18 +40,21 @@ A phase is closed only when everything works **and david confirms it**.
 - [ ] 3 interview questions + corrections, david confirms
 
 ## Phase 3 - Real world: microphone, noise, metrics, "unknown"
-- [ ] [C] Record from the microphone to WAV
-- [ ] [D] Add noise at a given SNR (white noise, background chatter)
-- [ ] [D] Decide the "I don't know this song" rule (score threshold, ratio best/second)
-- [ ] [C] Grow the catalog to 200+ free-licensed songs (script + licenses)
-- [ ] [D] Evaluation script: hit rate, false positives, search time
-- [ ] [C] Charts: accuracy vs SNR, vs seconds recorded, vs number of songs; time vs #songs
+- [x] [C] Record from the microphone (`scripts/record.py`)
+- [x] [D] Add noise at a given SNR (white noise, background music, phone filter)
+- [x] [D] "I don't know this song" rule (score threshold + ratio best/second)
+- [x] [C] Download script for 200+ free-licensed songs with licenses (`scripts/download_songs.py`)
+- [ ] Download the songs and build the real database
+- [x] [D] Evaluation script: hit rate, false positives, search time (tested on synthetic songs)
+- [x] [C] Charts: accuracy vs SNR, vs seconds recorded, vs number of songs; time vs #songs
+- [ ] Run the evaluation on the real songs
 - [ ] Analyse results, tune parameters, write down decisions
 - [ ] 3 interview questions + corrections, david confirms
 
 ## Phase 4 - Web and publication
-- [ ] [C] FastAPI endpoint: upload audio clip -> result JSON
-- [ ] [C] Plain JS page with a "record" button (MediaRecorder) and result display
-- [ ] [C/D] Deploy a public demo (free hosting) with a small free-licensed catalog
+- [x] [C] FastAPI endpoint: upload audio clip -> result JSON
+- [x] [C] Plain JS page with a "record" button (AudioWorklet -> WAV) and result display
+- [x] [C] Deployment config (`render.yaml`, demo DB downloaded from a GitHub release)
+- [ ] Publish the demo (needs a Render account)
 - [ ] [C/D] README: how it works, charts, design decisions, limitations, licenses/credits
 - [ ] 3 interview questions + corrections, david confirms
