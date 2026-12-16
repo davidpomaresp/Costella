@@ -1,0 +1,11 @@
+# Core (phases 1-3)
+numpy>=2.0
+scipy>=1.13
+matplotlib>=3.9
+
+# Testing
+pytest>=8.0
+
+# Phase 4 (web server) - installed later, not needed yet:
+# fastapi
+# uvicorn

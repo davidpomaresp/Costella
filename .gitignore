@@ -1,0 +1,37 @@
+# --- Audio: NEVER commit music files ---
+*.wav
+*.mp3
+*.flac
+*.ogg
+*.oga
+*.m4a
+*.aac
+*.opus
+*.webm
+*.wma
+music/
+recordings/
+
+# --- Generated data ---
+*.db
+*.sqlite
+*.sqlite3
+output/
+*.png
+!docs/img/*.png
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+.coverage
+htmlcov/
+
+# --- Editors / OS ---
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
