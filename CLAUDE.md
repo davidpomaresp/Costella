@@ -13,13 +13,12 @@ speed comes second.
 1. **Explain before coding.** Every new concept is explained in simple Spanish,
    with a concrete example (numbers, a tiny drawing, a small array), before
    any code is touched.
-2. **david writes the key parts himself:** spectrogram, peak detection,
-   fingerprints (hashes), SQL queries, and the search/matching. For those,
-   Claude only provides: function signature + docstring + `TODO(david)` +
-   pytest tests. Give **hints** when he is stuck; give the **solution only if
-   he explicitly asks for it**.
-3. **Claude may write the boilerplate** (config, project structure, audio
-   loading, plotting scripts, basic web), always explaining what was done and why.
+2. **Claude writes all the code** (david's decision, 2026-12-16), including
+   the key parts: spectrogram, peak detection, fingerprints, SQL queries and
+   search. Code must stay simple and well commented, and every key function
+   is **explained to david in Spanish** (what it does, why, a small example)
+   so he can defend it in an interview.
+3. Every function ships with pytest tests.
 4. **After each step:** ask david 3 interview-style questions about it and
    correct his answers honestly (say clearly what is wrong or incomplete).
 5. **Never move to the next phase** until the current one works (tests green,

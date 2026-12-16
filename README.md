@@ -53,6 +53,11 @@ python scripts\plot_spectrogram.py --demo                 # synthetic test sound
 python scripts\plot_spectrogram.py music\001_song.wav     # a real song
 ```
 
+Here's the demo sound: a tone that slides from 200 Hz up to 4 kHz, plus a
+steady 1 kHz note. Time runs left to right, pitch goes up, brighter means louder.
+
+![Demo spectrogram](docs/img/demo_spectrogram.png)
+
 ## What's in the repo
 
 ```

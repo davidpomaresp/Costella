@@ -1,7 +1,7 @@
 """Spectrogram: how the frequencies of a signal change over time.
 
-KEY PART - written by david. Do not use scipy.signal.spectrogram / stft or
-matplotlib's specgram here: the goal is to build it by hand with NumPy.
+Built by hand with NumPy (no scipy.signal.spectrogram / stft) so that every
+step is visible and easy to explain.
 
 Pipeline:
     samples --frame_signal--> frames --window + FFT--> magnitude matrix
@@ -42,12 +42,19 @@ def frame_signal(samples: np.ndarray, frame_size: int, hop_size: int) -> np.ndar
         ValueError: if ``frame_size`` or ``hop_size`` is not positive, or if
             the signal is shorter than one frame.
     """
-    # TODO(david): implement.
-    #   1. Validate the arguments (see "Raises").
-    #   2. Work out how many complete frames fit (write the formula on paper first).
-    #   3. Build the 2-D array. A Python loop is fine for a first version;
-    #      later you can try to do it without a loop.
-    raise NotImplementedError
+    if frame_size <= 0 or hop_size <= 0:
+        raise ValueError("frame_size and hop_size must be positive")
+    if len(samples) < frame_size:
+        raise ValueError(f"signal has {len(samples)} samples, shorter than one frame ({frame_size})")
+
+    # The last frame must start at or before len - frame_size, so the starts
+    # are 0, hop, 2*hop, ... up to that limit.
+    n_frames = 1 + (len(samples) - frame_size) // hop_size
+
+    # sliding_window_view gives every window starting at 0, 1, 2, ... as a
+    # view (no data copied); taking every hop-th row keeps the ones we want.
+    windows = np.lib.stride_tricks.sliding_window_view(samples, frame_size)
+    return windows[::hop_size][:n_frames].copy()
 
 
 def compute_spectrogram(
@@ -75,7 +82,18 @@ def compute_spectrogram(
             magnitudes: shape ``(frame_size // 2 + 1, n_frames)``, non-negative.
                 Row = frequency, column = time (so it can be drawn as an image).
     """
-    # TODO(david): implement AFTER frame_signal passes its tests.
-    #   Useful NumPy functions: np.hanning, np.fft.rfft, np.fft.rfftfreq, np.abs.
-    #   Careful with the orientation of the output matrix.
-    raise NotImplementedError
+    frames = frame_signal(np.asarray(samples, dtype=np.float64), frame_size, hop_size)
+
+    # Hann window: fades each frame in and out so its edges don't create
+    # fake high frequencies ("spectral leakage").
+    windowed = frames * np.hanning(frame_size)
+
+    # Real FFT of every frame (one row per frame). For real input the
+    # negative frequencies mirror the positive ones, so rfft keeps only
+    # frame_size // 2 + 1 bins: from 0 Hz to sample_rate / 2 (Nyquist).
+    spectrum = np.fft.rfft(windowed, axis=1)
+    magnitudes = np.abs(spectrum).T  # transpose: rows = frequency, columns = time
+
+    freqs = np.fft.rfftfreq(frame_size, d=1.0 / sample_rate)
+    times = np.arange(frames.shape[0]) * hop_size / sample_rate
+    return freqs, times, magnitudes

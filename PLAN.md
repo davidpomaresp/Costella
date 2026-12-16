@@ -1,24 +1,25 @@
 # Constela - Plan
 
-Small tasks, one at a time. **[D]** = david writes it (key part),
-**[C]** = Claude prepares it (boilerplate), **[T]** = theory/explanation first.
+Small tasks, one at a time. Claude writes the code (marks **[D]**/**[C]** are
+kept from the original plan: **[D]** = key part, explained in detail),
+**[T]** = theory/explanation first.
 A phase is closed only when everything works **and david confirms it**.
 
 ## Phase 0 - Setup
 - [x] [C] Repository structure, `.gitignore` (no audio), `requirements.txt`, pytest config
 - [x] [C] `CLAUDE.md` with the working rules, this `PLAN.md`
 - [x] [C] Song catalog `catalog/songs.csv` (source + license per song)
-- [ ] [D] Create the venv on Windows and run `pytest` (audio tests green, spectrogram tests red)
+- [ ] [D] Create the venv on Windows and run `pytest` (all tests green)
 
 ## Phase 1 - Load a song and draw its spectrogram
 - [x] [T] Digital sound: sampling, sample rate, bit depth, Nyquist
 - [x] [C] `audio.load_audio`: read WAV, int -> float, stereo -> mono, resample to 11025 Hz
-- [ ] [D] `spectrogram.frame_signal`: cut the signal into overlapping frames
-- [ ] [T] FFT, windowing (why Hann), frequency resolution vs time resolution
-- [ ] [D] `spectrogram.compute_spectrogram`: window + FFT + magnitude
-- [ ] [C] `scripts/plot_spectrogram.py` working with `--demo` (chirp) and a real song
+- [x] [D] `spectrogram.frame_signal`: cut the signal into overlapping frames
+- [x] [T] FFT, windowing (why Hann), frequency resolution vs time resolution
+- [x] [D] `spectrogram.compute_spectrogram`: window + FFT + magnitude
+- [x] [C] `scripts/plot_spectrogram.py` working with `--demo` (chirp) and a real song
 - [ ] [D] Pick 1-3 free-licensed songs, record them in `catalog/songs.csv`, convert to WAV
-- [ ] [D] Experiment: frame size 512 / 2048 / 8192 - what changes in the picture and why
+- [x] [D] Experiment: frame size 512 / 2048 / 8192 - what changes in the picture and why
 - [ ] 3 interview questions + corrections
 - [ ] david confirms phase 1 is done
 
